@@ -9,6 +9,7 @@ import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
 import lombok.AllArgsConstructor;
 import org.example.core.services.BookingService;
+import org.example.core.stored.StoredBooking;
 import org.example.models.requests.EventBookingRequest;
 import org.example.models.requests.PaymentDetails;
 
@@ -22,19 +23,19 @@ public class BookingResource {
     @POST
     @Path("/create/")
     @UnitOfWork
-    public void createBooking(
+    public StoredBooking createBooking(
             final @HeaderParam("X-USER_ID") String userId , // Assuming gateway injects userId from JWT
             final @Valid @NotNull EventBookingRequest eventBookingRequest){
-        this.bookingService.createBooking(userId, eventBookingRequest);
+        return this.bookingService.createBooking(userId, eventBookingRequest);
 
     }
 
     @POST
     @Path("/confirm")
     @UnitOfWork
-    public void confirmBooking(
+    public StoredBooking confirmBooking(
             final @Valid @NotNull PaymentDetails paymentDetails){
-        this.bookingService.confirmBooking(paymentDetails);
+        return this.bookingService.confirmBooking(paymentDetails);
     }
 
 }

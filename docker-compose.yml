@@ -17,7 +17,7 @@ services:
 
   # --- Aerospike Service ---
   aerospike:
-    image: aerospike/aerospike-server:latest
+    image: aerospike/aerospike-server:6.1.0.7
     container_name: bookmyshow-aerospike
     ports:
       - "3000:3000"
@@ -28,20 +28,20 @@ services:
       NAMESPACE: test
       MEM_GB: 1
       STORAGE_GB: 1 # Leaving this, but overriding storage-engine below
-      AEROSPIKE_CONFIG: |
-        namespace test {
-          # ⬅️ Force the storage engine to memory
-          storage-engine memory 
-          # ⬅️ Required for memory storage engine
-          data-in-memory true 
-        
-          # Now, this value will be respected
-          nsup-period 300
-        
-          # Simplifying the other settings to avoid conflicts
-          allow-ttl-without-nsup true
-          strong-consistency-allow-expunge false
-        }
+#      AEROSPIKE_CONFIG: |
+#        namespace test {
+#          # ⬅️ Force the storage engine to memory
+#          storage-engine memory
+#          # ⬅️ Required for memory storage engine
+#          data-in-memory true
+#
+#          # Now, this value will be respected
+#          nsup-period 300
+#
+#          # Simplifying the other settings to avoid conflicts
+#          allow-ttl-without-nsup true
+#          strong-consistency-allow-expunge false
+#        }
     depends_on:
       - mysql
     restart: always

@@ -13,11 +13,9 @@ import org.example.models.enums.PaymentStatus;
 @Builder
 public class PaymentDetails {
     @NotNull
-    private String sessionId;
+    private String bookingId;
     @NotNull
     private String transactionReference;
-    @NotNull
-    private String paymentReference;
     @NotNull
     private PaymentStatus paymentStatus;
     private int slaInSeconds; // -1 in case of terminal states(FAILED/SUCCESS)

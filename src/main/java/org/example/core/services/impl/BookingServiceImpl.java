@@ -14,12 +14,10 @@ import org.example.models.enums.BookingStatus;
 import org.example.models.enums.SeatStatus;
 import org.example.models.requests.EventBookingRequest;
 import org.example.models.requests.PaymentDetails;
-import org.example.models.seats.Seat;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-import java.util.stream.Collectors;
 
 @AllArgsConstructor(onConstructor_ = @Inject)
 @Slf4j
@@ -30,7 +28,7 @@ public class BookingServiceImpl implements BookingService {
     private final EventRepository eventRepository;
     private final LockingService lockingService;
 
-    public void createBooking(final String userId, final EventBookingRequest request){
+    public StoredBooking createBooking(final String userId, final EventBookingRequest request){
         final String eventId = request.getEventId();
         final List<String> seatNumbers = request.getSeatsList();
         final List<String> successfullyLockedSeats = new ArrayList<>();
@@ -72,6 +70,7 @@ public class BookingServiceImpl implements BookingService {
             bookingRepository.writeBooking(newBooking);
             log.info("Tentative booking created for user {} for event {}.",
                     userId, eventId);
+            return newBooking;
 
         } catch (RuntimeException e) {
             log.info("Rolling back acquired locks due to seat unavailability or error.");
@@ -82,8 +81,8 @@ public class BookingServiceImpl implements BookingService {
         }
     }
 
-    public void confirmBooking(final PaymentDetails paymentDetails){
-        final String bookingId = paymentDetails.getPaymentReference();
+    public StoredBooking confirmBooking(final PaymentDetails paymentDetails){
+        final String bookingId = paymentDetails.getBookingId();
 
         StoredBooking booking = bookingRepository.getBookingById(bookingId)
                 .orElseThrow(() -> new RuntimeException("Booking not found with ID: " + bookingId));
@@ -130,6 +129,9 @@ public class BookingServiceImpl implements BookingService {
 
                 throw new RuntimeException("Payment failed. Booking " + bookingId + " cancelled.");
         }
+        StoredBooking finalBooking = bookingRepository.getBookingById(bookingId)
+                .orElseThrow(() -> new RuntimeException("Booking not found with ID: " + bookingId));
+        return finalBooking;
     }
 
 }
