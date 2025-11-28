@@ -3,6 +3,7 @@ package org.example.core.services.impl;
 import jakarta.inject.Inject;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.example.core.dedupe.DedupeChecker;
 import org.example.core.locking.LockingService;
 import org.example.core.repository.BookingRepository;
 import org.example.core.repository.EventRepository;
@@ -27,9 +28,13 @@ public class BookingServiceImpl implements BookingService {
     private final SeatRepository seatRepository;
     private final EventRepository eventRepository;
     private final LockingService lockingService;
+    private final DedupeChecker dedupeChecker;
 
     public StoredBooking createBooking(final String userId, final EventBookingRequest request){
         final String eventId = request.getEventId();
+        if(dedupeChecker.isDuplicateAndRecord(request.getSessionId())){
+            return null;
+        }
         final List<String> seatNumbers = request.getSeatsList();
         final List<String> successfullyLockedSeats = new ArrayList<>();
         if (eventRepository.getEventById(eventId).isEmpty()) {
