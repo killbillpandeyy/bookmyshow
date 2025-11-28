@@ -11,7 +11,6 @@ services:
       MYSQL_ROOT_PASSWORD: password
       MYSQL_DATABASE: bookmyshow_db
     command:
-      # Sets the authentication plugin to mysql_native_password for better JDBC compatibility
       - --default-authentication-plugin=mysql_native_password
     restart: always
 
@@ -27,21 +26,7 @@ services:
     environment:
       NAMESPACE: test
       MEM_GB: 1
-      STORAGE_GB: 1 # Leaving this, but overriding storage-engine below
-#      AEROSPIKE_CONFIG: |
-#        namespace test {
-#          # ⬅️ Force the storage engine to memory
-#          storage-engine memory
-#          # ⬅️ Required for memory storage engine
-#          data-in-memory true
-#
-#          # Now, this value will be respected
-#          nsup-period 300
-#
-#          # Simplifying the other settings to avoid conflicts
-#          allow-ttl-without-nsup true
-#          strong-consistency-allow-expunge false
-#        }
+      STORAGE_GB: 1
     depends_on:
       - mysql
     restart: always
