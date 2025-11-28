@@ -1,0 +1,36 @@
+applicationName: bookMyShow
+
+serverConfig:
+  host: localhost
+  port: 8080
+
+database:
+  driverClass: com.mysql.cj.jdbc.Driver
+  url: jdbc:mysql://localhost:3306/bookmyshow_db?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+  user: root
+  password: password
+
+  properties:
+    hibernate.dialect: org.hibernate.dialect.MySQLDialect
+    hibernate.hbm2ddl.auto: update
+    hibernate.show_sql: true
+    hibernate.format_sql: true
+
+  maxWaitForConnection: 1s
+  validationQuery: "SELECT 1"
+  minSize: 8
+  maxSize: 32
+  checkConnectionWhileIdle: true
+  checkConnectionOnBorrow: true
+
+aerospike:
+  host: localhost
+  port: 3000
+  timeout: 5000
+  maxConnsPerNode: 300
+  connPoolsPerNode: 1
+  lockConfiguration:
+    namespace: test
+    lockTtlSeconds: 120
+    lockBinName: user_lock
+    lockSetName: locks_set

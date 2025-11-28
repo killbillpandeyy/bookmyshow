@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  # --- MySQL Service ---
+  mysql:
+    image: mysql:8.0
+    container_name: bookmyshow-mysql
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: bookmyshow_db
+    command:
+      # Sets the authentication plugin to mysql_native_password for better JDBC compatibility
+      - --default-authentication-plugin=mysql_native_password
+    restart: always
+
+  # --- Aerospike Service ---
+  aerospike:
+    image: aerospike/aerospike-server:latest
+    container_name: bookmyshow-aerospike
+    ports:
+      - "3000:3000"
+      - "3001:3001"
+      - "3002:3002"
+      - "3003:3003"
+    environment:
+      NAMESPACE: test
+      MEM_GB: 1
+      STORAGE_GB: 1 # Leaving this, but overriding storage-engine below
+      AEROSPIKE_CONFIG: |
+        namespace test {
+          # ⬅️ Force the storage engine to memory
+          storage-engine memory 
+          # ⬅️ Required for memory storage engine
+          data-in-memory true 
+        
+          # Now, this value will be respected
+          nsup-period 300
+        
+          # Simplifying the other settings to avoid conflicts
+          allow-ttl-without-nsup false
+          strong-consistency-allow-expunge false
+        }
+    depends_on:
+      - mysql
+    restart: always
