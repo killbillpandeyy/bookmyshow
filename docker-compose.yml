@@ -39,7 +39,7 @@ services:
           nsup-period 300
         
           # Simplifying the other settings to avoid conflicts
-          allow-ttl-without-nsup false
+          allow-ttl-without-nsup true
           strong-consistency-allow-expunge false
         }
     depends_on:

@@ -37,7 +37,6 @@ public class AerospikeLockingService implements LockingService{
         final Key key = new Key(NAMESPACE, LOCK_SET, lockKeyString);
 
         WritePolicy policy = new WritePolicy();
-        policy.sendKey = true;
         policy.expiration = this.LOCK_TTL;
         policy.recordExistsAction = RecordExistsAction.CREATE_ONLY;
 

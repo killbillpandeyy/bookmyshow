@@ -7,7 +7,6 @@ import io.dropwizard.core.Application;
 import io.dropwizard.core.setup.Bootstrap;
 import io.dropwizard.core.setup.Environment;
 import io.dropwizard.db.DataSourceFactory;
-import io.dropwizard.db.PooledDataSourceFactory;
 import io.dropwizard.hibernate.HibernateBundle;
 import org.example.core.configuration.AppConfiguration;
 import org.example.core.managed.AerospikeClientManager;
@@ -24,8 +23,9 @@ import org.example.server.resources.EventsResource;
 public class BookMyShowApplication extends Application<AppConfiguration> {
 
     private HibernateBundle<AppConfiguration> hibernateBundle;
-
+    static String configPath;
     public static void main(String[] args) throws Exception{
+        configPath = args[1];
         new BookMyShowApplication().run(args);
     }
 
@@ -39,7 +39,7 @@ public class BookMyShowApplication extends Application<AppConfiguration> {
     @Override
     public void run(AppConfiguration configuration, Environment environment) {
         Injector injector = Guice.createInjector(
-                new ConfigurationModule("C:\\Users\\sande\\IdeaProjects\\bookmyshow\\src\\main\\java\\org\\example\\server\\config\\local.yml"),
+                new ConfigurationModule(configPath),
                 new HibernateModule(hibernateBundle),
                 new AerospikeModule(configuration.getAerospike()),
                 new GuiceModule()
